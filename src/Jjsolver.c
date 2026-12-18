@@ -3008,7 +3008,8 @@ double    *y
     
 #ifdef VSCIP
     //std::cout << "\nJJbinvrow" << std::endl;
-    SCIPlpiGetBInvRow(lp,i,y);
+//    SCIPlpiGetBInvRow(lp,i,y); //scip 3.1.1
+    SCIPlpiGetBInvRow(lp,i,y,NULL,NULL); // Function call has two optional arguments in scip 10
     return 0;
 #endif
 }
@@ -3043,8 +3044,10 @@ double    *z
 #ifdef VSCIP
     //std::cout << "\nJJbinvarow" << std::endl;
     double *binvrow = new SCIP_Real[JJgetmar(lp)];
-    SCIPlpiGetBInvRow(lp,i,binvrow);
-    SCIPlpiGetBInvARow(lp,i,binvrow,z);
+//    SCIPlpiGetBInvRow(lp,i,binvrow); //scip3.1.1
+    SCIPlpiGetBInvRow(lp,i,binvrow,NULL,NULL); // Function call has two optional arguments in scip 10
+//    SCIPlpiGetBInvARow(lp,i,binvrow,z); //scip3.1.1
+    SCIPlpiGetBInvARow(lp,i,binvrow,z,NULL,NULL); // Function call has two optional arguments in scip 10
     //PWOF change 23-08-2013
     //delete binvrow;
     delete[] binvrow;

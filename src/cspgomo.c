@@ -54,7 +54,10 @@ extern JJLPptr lp;
 int        separa_gomory(int        *card,CONSTRAINT **stack)
 
 {
-    int        i,j,k,cont;
+    int        i,j,k;
+#ifdef STAMP
+    int cont;
+#endif
     double     viola;
     double     *rb,*ry;
     int        *head,*cstat;
@@ -106,13 +109,17 @@ int        separa_gomory(int        *card,CONSTRAINT **stack)
         //exit(1);
     }
     
+#ifdef STAMP    
     cont=0;
+#endif
 
     JJgetbhead( lp, head, ry);
     for( i=1 ; i<mar ; i++){
         viola = ceil(ry[i]-ZERO) - ry[i];
         if( viola > MIN_VIOLA+ZERO ){
-             cont++;
+#ifdef STAMP
+            cont++;
+#endif
              JJbinvrow( lp, i, rb);
              k=0;
              for( j=1 ; j<mar ; j++ ) {

@@ -24,12 +24,14 @@ ifeq ($(32BIT), false) # 64 bit assumed
     BITS         = -m64 -D_LP64
     ARCH         = x86_64
     CND_PLATFORM = MinGW-Windows64
-    GNUDIR       = C:/Progra~1/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin
+    #GNUDIR       = C:/Progra~1/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin
+    GNUDIR	 = C:/Program~1/mingw-w64/x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1/mingw64/bin
 else
     BITS         = -m32
     ARCH         = x86
     CND_PLATFORM = MinGW-Windows
-    GNUDIR       = C:/Progra~2/mingw-w64/i686-8.1.0-win32-sjlj-rt_v6-rev0/mingw32/bin
+    #GNUDIR       = C:/Progra~2/mingw-w64/i686-8.1.0-win32-sjlj-rt_v6-rev0/mingw32/bin
+    GNUDIR	 = C:/Progra~2/mingw-w64/i686-16.2.0-release-win32-dwarf-ucrt-rt_v14-rev1/mingw32/bin
 endif
 
 # Macros
@@ -79,15 +81,28 @@ XPRLIBS          = -L$(XPRDIR) -lxprl -lxprs
 
 CSPSCIP          = CSPlibSCIP
 SCIPFLAGS        = $(CXXFLAGS) -DVSCIP -Dsoplex
-DIRLPS           = ../Solvers/scip-3.1.1
-DIRSOPLEX        = ../Solvers/soplex-2.0.1
-SOPLEXLIB        = soplex-2.0.1.mingw.$(ARCH).gnu.opt
-NLPILIB          = nlpi.cppad-3.1.1.mingw.$(ARCH).gnu.opt
-SCIPLIB          = scip-3.1.1.mingw.$(ARCH).gnu.opt
-OBJSCIPLIB       = objscip-3.1.1.mingw.$(ARCH).gnu.opt
-LPISPXLIB        = lpispx-3.1.1.mingw.$(ARCH).gnu.opt
-SCIPINC          = -I$(DIRLPS)/src -I$(DIRSOPLEX)/src
-SCIPLIBS         = -L$(DIRLPS)/lib -L$(DIRSOPLEX)/lib -L$(DIRLPS)/lib -l$(OBJSCIPLIB) -l$(SCIPLIB) -l$(NLPILIB) -l$(LPISPXLIB) -l$(SOPLEXLIB)
+# scip 3.1.1
+#DIRLPS           = ../Solvers/scip-3.1.1
+#DIRSOPLEX        = ../Solvers/soplex-2.0.1
+#SOPLEXLIB        = soplex-2.0.1.mingw.$(ARCH).gnu.opt
+#NLPILIB          = nlpi.cppad-3.1.1.mingw.$(ARCH).gnu.opt
+#SCIPLIB          = scip-3.1.1.mingw.$(ARCH).gnu.opt
+#OBJSCIPLIB       = objscip-3.1.1.mingw.$(ARCH).gnu.opt
+#LPISPXLIB        = lpispx-3.1.1.mingw.$(ARCH).gnu.opt
+#SCIPINC          = -I$(DIRLPS)/src -I$(DIRSOPLEX)/src
+#SCIPLIBS         = -L$(DIRLPS)/lib -L$(DIRSOPLEX)/lib -L$(DIRLPS)/lib -l$(OBJSCIPLIB) -l$(SCIPLIB) -l$(NLPILIB) -l$(LPISPXLIB) -l$(SOPLEXLIB)
+
+# scip 10.1.0
+ifeq ($(32BIT),false)
+    DIRLPS	 = D:/Peter-Paul/Downloads/scip-10.1.0/install-mingw64
+else
+    DIRLPS	 = D:/Peter-Paul/Downloads/scip-10.1.0/install-mingw32
+endif
+#DIRSOPLEX	 = D:/Peter-Paul/Downloads/soplex-8.1.0
+#SOPLEXLIB	 = soplex
+SCIPLIB		= libscip
+SCIPINC         = -I$(DIRLPS)/include
+SCIPLIBS        = -L$(DIRLPS)/lib -l$(SCIPLIB)
 
 .PHONY: all clean
 
@@ -115,7 +130,7 @@ CPLEX :
 	$(CXX) -c $(STAMP) $(CPXFLAGS) $(CPXINC) -o $(OBJECTDIR)/src/cspprice.o src/cspprice.c
 	$(CXX) -c $(STAMP) $(CPXFLAGS) $(CPXINC) -o $(OBJECTDIR)/src/cspsep.o src/cspsep.c
 	$(CXX) -c $(STAMP) $(CPXFLAGS) $(CPXINC) $(INCTAUPATH) -o $(OBJECTDIR)/src/cspsolve.o src/cspsolve.c
-	$(CXX) -o $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPCPX).$(CND_DLIB_EXT) $(OBJECTS) $(STAMP) $(CPXFLAGS) $(CPXLIBS) -shared #-static-libgcc -static-libstdc++
+	$(CXX) -o $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPCPX).$(CND_DLIB_EXT) $(OBJECTS) $(STAMP) $(CPXFLAGS) $(CPXLIBS) -shared -static-libgcc -static-libstdc++
 	$(CP) $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPCPX).$(CND_DLIB_EXT) ../tauargus
 
 XPRESS :
@@ -140,7 +155,7 @@ XPRESS :
 	$(CXX) -c $(XPRFLAGS) $(XPRINC) -o $(OBJECTDIR)/src/cspprice.o src/cspprice.c
 	$(CXX) -c $(XPRFLAGS) $(XPRINC) -o $(OBJECTDIR)/src/cspsep.o src/cspsep.c
 	$(CXX) -c $(XPRFLAGS) $(XPRINC) $(INCTAUPATH) -o $(OBJECTDIR)/src/cspsolve.o src/cspsolve.c
-	$(CXX) -o $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPXPR).$(CND_DLIB_EXT) $(OBJECTS) $(XPRFLAGS) $(XPRLIBS) -shared #-static-libgcc -static-libstdc++
+	$(CXX) -o $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPXPR).$(CND_DLIB_EXT) $(OBJECTS) $(XPRFLAGS) $(XPRLIBS) -shared -static-libgcc -static-libstdc++
 	$(CP) $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPXPR).$(CND_DLIB_EXT) ../tauargus
 
 SCIP : 
@@ -165,7 +180,7 @@ SCIP :
 	$(CXX) -c $(SCIPFLAGS) $(SCIPINC) -o $(OBJECTDIR)/src/cspprice.o src/cspprice.c
 	$(CXX) -c $(SCIPFLAGS) $(SCIPINC) -o $(OBJECTDIR)/src/cspsep.o src/cspsep.c
 	$(CXX) -c $(SCIPFLAGS) $(SCIPINC) $(INCTAUPATH) -o $(OBJECTDIR)/src/cspsolve.o src/cspsolve.c
-	$(CXX) -o $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPSCIP).$(CND_DLIB_EXT) $(OBJECTS) $(SCIPFLAGS) $(SCIPLIBS) -shared #-static-libgcc -static-libstdc++
+	$(CXX) -o $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPSCIP).$(CND_DLIB_EXT) $(OBJECTS) $(SCIPFLAGS) $(SCIPLIBS) -shared -static-libgcc -static-libstdc++
 	$(CP) $(CND_DISTDIR)/$(CND_CONF)/$(CND_PLATFORM)/$(CSPSCIP).$(CND_DLIB_EXT) ../tauargus
 	
 clean:
